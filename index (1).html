@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050918">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Home WiFi PRO">
+  <title>Home 🏡 WiFi PRO — 3D Crystal Glass & AI Voice</title>
+  <link id="dynamicManifest" rel="manifest" href="">
+  <link id="dynamicIcon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='55%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='44' fill='url(%23g)'/%3E%3Cpath d='M36 82a85 85 0 0 1 120 0M58 106a54 54 0 0 1 76 0M80 130a23 23 0 0 1 32 0' fill='none' stroke='%23fff' stroke-width='14' stroke-linecap='round'/%3E%3Ccircle cx='96' cy='152' r='10' fill='%23ffe23d'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="dark"] {
+      --bg-base: #050918;
+      --bg-grad:
+        radial-gradient(circle at 14% 10%, rgba(37, 99, 235, 0.38) 0%, transparent 44%),
+        radial-gradient(circle at 86% 14%, rgba(6, 182, 212, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 50% 92%, rgba(124, 58, 237, 0.28) 0%, transparent 48%),
+        linear-gradient(165deg, #050918 0%, #09122b 55%, #060b1d 100%);
+      --text-main: #f4f8ff;
+      --text-sub: rgba(218, 232, 255, 0.80);
+      --text-muted: rgba(180, 202, 240, 0.58);
+      --glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 52%, rgba(148, 197, 255, 0.09) 100%);
+      --glass-solid: linear-gradient(160deg, rgba(16, 26, 56, 0.95) 0%, rgba(8, 14, 34, 0.97) 100%);
+      --glass-border-hi: rgba(255, 255, 255, 0.36);
+      --glass-border-lo: rgba(56, 189, 248, 0.22);
+      --glass-lip: rgba(255, 255, 255, 0.12);
+      --glass-inner-hi: inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
+      --glass-inner-lo: inset 0 -2px 6px rgba(0, 0, 0, 0.35);
+      --glass-shadow: 0 14px 28px rgba(0, 0, 0, 0.45), 0 4px 0 var(--glass-lip);
+      --input-bg: rgba(5, 10, 26, 0.72);
+      --input-border: rgba(255, 255, 255, 0.24);
+      --seg-bg: rgba(6, 12, 30, 0.72);
+      --seg-active: linear-gradient(135deg, rgba(255, 255, 255, 0.26), rgba(56, 189, 248, 0.22));
+      --seg-active-text: #ffffff;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --mint: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+    }
+
+    [data-theme="ice"] {
+      --bg-base: #dcebfb;
+      --bg-grad:
+        radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.26) 0%, transparent 45%),
+        radial-gradient(circle at 88% 14%, rgba(34, 211, 238, 0.28) 0%, transparent 44%),
+        radial-gradient(circle at 50% 94%, rgba(167, 139, 250, 0.24) 0%, transparent 48%),
+        linear-gradient(165deg, #e7f2ff 0%, #d4e6fb 55%, #e2eefc 100%);
+      --text-main: #0c1733;
+      --text-sub: rgba(15, 23, 42, 0.76);
+      --text-muted: rgba(15, 23, 42, 0.56);
+      --glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.62) 55%, rgba(232, 245, 255, 0.78) 100%);
+      --glass-solid: linear-gradient(160deg, rgba(248, 252, 255, 0.97) 0%, rgba(232, 243, 255, 0.98) 100%);
+      --glass-border-hi: rgba(255, 255, 255, 0.98);
+      --glass-border-lo: rgba(14, 165, 233, 0.28);
+      --glass-lip: rgba(30, 64, 175, 0.14);
+      --glass-inner-hi: inset 0 1.5px 1px rgba(255, 255, 255, 0.98);
+      --glass-inner-lo: inset 0 -2px 6px rgba(30, 58, 138, 0.14);
+      --glass-shadow: 0 14px 28px rgba(30, 58, 138, 0.16), 0 4px 0 var(--glass-lip);
+      --input-bg: rgba(255, 255, 255, 0.88);
+      --input-border: rgba(15, 23, 42, 0.20);
+      --seg-bg: rgba(255, 255, 255, 0.58);
+      --seg-active: linear-gradient(135deg, #ffffff, #e6f2ff);
+      --seg-active-text: #0c1733;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --mint: #059669;
+      --amber: #d97706;
+      --rose: #e11d48;
+    }
+
+    [data-theme="prism"] {
+      --bg-base: #0c0524;
+      --bg-grad:
+        radial-gradient(circle at 12% 10%, rgba(168, 85, 247, 0.42) 0%, transparent 46%),
+        radial-gradient(circle at 88% 16%, rgba(34, 211, 238, 0.30) 0%, transparent 44%),
+        radial-gradient(circle at 50% 92%, rgba(236, 72, 153, 0.32) 0%, transparent 48%),
+        linear-gradient(165deg, #0c0524 0%, #170a3b 55%, #0d0626 100%);
+      --text-main: #fbfaff;
+      --text-sub: rgba(238, 232, 255, 0.82);
+      --text-muted: rgba(208, 198, 250, 0.58);
+      --glass-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.18) 0%, rgba(168, 85, 247, 0.12) 52%, rgba(34, 211, 238, 0.14) 100%);
+      --glass-solid: linear-gradient(160deg, rgba(28, 14, 66, 0.96) 0%, rgba(15, 8, 40, 0.98) 100%);
+      --glass-border-hi: rgba(255, 255, 255, 0.44);
+      --glass-border-lo: rgba(34, 211, 238, 0.32);
+      --glass-lip: rgba(192, 132, 252, 0.22);
+      --glass-inner-hi: inset 0 1.5px 1px rgba(255, 255, 255, 0.48);
+      --glass-inner-lo: inset 0 -2px 6px rgba(10, 4, 30, 0.42);
+      --glass-shadow: 0 14px 28px rgba(8, 3, 28, 0.52), 0 4px 0 var(--glass-lip);
+      --input-bg: rgba(14, 8, 38, 0.76);
+      --input-border: rgba(216, 180, 254, 0.32);
+      --seg-bg: rgba(14, 8, 38, 0.74);
+      --seg-active: linear-gradient(135deg, rgba(168, 85, 247, 0.48), rgba(34, 211, 238, 0.38));
+      --seg-active-text: #ffffff;
+      --accent: #22d3ee;
+      --accent-2: #a855f7;
+      --mint: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding-bottom: 140px;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: 'Noto Sans Bengali', 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #staticBgLayer {
+      position: fixed; inset: 0; z-index: -3;
+      background: var(--bg-grad); pointer-events: none; transform: translateZ(0);
+    }
+    #customBgImg {
+      position: fixed; inset: -14px;
+      width: calc(100vw + 28px); height: calc(100vh + 28px);
+      object-fit: cover; z-index: -2; pointer-events: none;
+      opacity: 0; transform: translateZ(0); transition: opacity 0.25s ease;
+    }
+    #customBgOverlay {
+      position: fixed; inset: 0; z-index: -1;
+      pointer-events: none; opacity: 0; transform: translateZ(0); transition: opacity 0.25s ease;
+    }
+
+    .container { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 14px; }
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .flex-1 { flex: 1; min-width: 0; }
+    .shrink-0 { flex-shrink: 0; }
+    .w-full { width: 100%; }
+    .text-center { text-align: center; }
+    .mt-1 { margin-top: 4px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-4 { margin-bottom: 16px; }
+    .stack > * + * { margin-top: 16px; }
+    .stack-sm > * + * { margin-top: 10px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+    .span-full { grid-column: 1 / -1; }
+
+    .glass-3d {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1.5px solid var(--glass-border-hi);
+      border-left: 1.5px solid var(--glass-border-hi);
+      border-right: 1px solid var(--glass-border-lo);
+      border-bottom: 1px solid var(--glass-border-lo);
+      border-radius: 24px;
+      box-shadow: var(--glass-shadow), var(--glass-inner-hi), var(--glass-inner-lo);
+      padding: 18px;
+      transform: perspective(900px) translateZ(0);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .glass-3d-sm { border-radius: 18px; padding: 14px; }
+    .glass-3d-interactive:hover { transform: perspective(900px) translateY(-2px); }
+    .glass-3d-interactive:active { transform: perspective(900px) translateY(2px) scale(0.985); }
+
+    .glass-solid-3d {
+      background: var(--glass-solid);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1.5px solid var(--glass-border-hi);
+      border-left: 1.5px solid var(--glass-border-hi);
+      border-right: 1px solid var(--glass-border-lo);
+      border-bottom: 1px solid var(--glass-border-lo);
+      border-radius: 26px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55), 0 5px 0 var(--glass-lip), var(--glass-inner-hi), var(--glass-inner-lo);
+    }
+
+    .btn-3d {
+      appearance: none;
+      border-top: 1.5px solid var(--glass-border-hi);
+      border-left: 1px solid var(--glass-border-hi);
+      border-right: 1px solid var(--glass-border-lo);
+      border-bottom: 1px solid var(--glass-border-lo);
+      background: var(--glass-bg);
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 11px 16px;
+      font: inherit; font-size: 13.5px; font-weight: 700;
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28), 0 3px 0 var(--glass-lip), var(--glass-inner-hi);
+      transform: perspective(900px) translateZ(0);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+    .btn-3d:hover { transform: perspective(900px) translateY(-1.5px); filter: brightness(1.06); }
+    .btn-3d:active {
+      transform: perspective(900px) translateY(2px) scale(0.98);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.30), 0 1px 0 var(--glass-lip), var(--glass-inner-hi);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 52%, #06b6d4 100%);
+      border-top-color: rgba(255, 255, 255, 0.55); color: #ffffff;
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.38), 0 4px 0 #1d4ed8, inset 0 1.5px 1px rgba(255, 255, 255, 0.5);
+    }
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 55%, #15803d 100%);
+      border-top-color: rgba(255, 255, 255, 0.62); color: #ffffff;
+      box-shadow: 0 10px 22px rgba(22, 163, 74, 0.40), 0 4px 0 #14532d, inset 0 1.5px 1px rgba(255, 255, 255, 0.5);
+    }
+    .btn-good {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.34), rgba(5, 150, 105, 0.28));
+      border-top-color: rgba(110, 231, 183, 0.65); color: var(--mint);
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.22), 0 3px 0 rgba(5, 150, 105, 0.45), var(--glass-inner-hi);
+    }
+    .btn-bad {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.34), rgba(190, 18, 60, 0.28));
+      border-top-color: rgba(253, 164, 175, 0.65); color: var(--rose);
+      box-shadow: 0 6px 14px rgba(190, 18, 60, 0.22), 0 3px 0 rgba(190, 18, 60, 0.45), var(--glass-inner-hi);
+    }
+    .btn-sky {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(2, 132, 199, 0.24));
+      border-top-color: rgba(125, 211, 252, 0.65); color: var(--accent);
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.22), 0 3px 0 rgba(2, 132, 199, 0.45), var(--glass-inner-hi);
+    }
+    .btn-bkash {
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      border-top-color: rgba(255, 255, 255, 0.6); color: #ffffff;
+      border-radius: 999px; padding: 8px 15px; font-size: 12px;
+      box-shadow: 0 6px 14px rgba(219, 39, 119, 0.38), 0 3px 0 #9d174d, inset 0 1.5px 1px rgba(255, 255, 255, 0.5);
+    }
+    .btn-nagad {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      border-top-color: rgba(255, 255, 255, 0.6); color: #ffffff;
+      border-radius: 999px; padding: 8px 15px; font-size: 12px;
+      box-shadow: 0 6px 14px rgba(234, 88, 12, 0.38), 0 3px 0 #9a3412, inset 0 1.5px 1px rgba(255, 255, 255, 0.5);
+    }
+    .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 12px; }
+
+    .voice-unlock-bar {
+      margin-top: 12px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(6, 182, 212, 0.24));
+      border-top: 1.5px solid rgba(110, 231, 183, 0.72);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; padding: 12px 16px;
+    }
+
+    header { padding: 14px 0 6px; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .brand-wrap { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand-icon {
+      width: 46px; height: 46px; border-radius: 16px;
+      background: linear-gradient(135deg, #2563eb, #6366f1 55%, #06b6d4);
+      border-top: 1.5px solid rgba(255, 255, 255, 0.62);
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.42), 0 4px 0 #1e40af, inset 0 1.5px 1px rgba(255, 255, 255, 0.5);
+      display: flex; align-items: center; justify-content: center; color: #ffffff; flex-shrink: 0;
+    }
+    .brand-title { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+    .brand-sub { margin: 2px 0 0; font-size: 12px; color: var(--text-sub); }
+    .pro-badge-3d {
+      font-size: 10px; font-weight: 800; letter-spacing: 0.08em; padding: 2px 9px; border-radius: 999px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1); color: #ffffff;
+      box-shadow: 0 3px 0 rgba(30, 64, 175, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+    .header-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .chip-3d {
+      appearance: none;
+      border-top: 1.5px solid var(--glass-border-hi);
+      border-left: 1px solid var(--glass-border-hi);
+      border-right: 1px solid var(--glass-border-lo);
+      border-bottom: 1px solid var(--glass-border-lo);
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      color: var(--text-main); border-radius: 999px; padding: 7px 12px;
+      font: inherit; font-size: 12px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.25), 0 3px 0 var(--glass-lip), var(--glass-inner-hi);
+      transition: transform 0.12s ease;
+    }
+    .chip-3d:active { transform: translateY(2px) scale(0.96); }
+    .chip-3d.voice-on {
+      border-top-color: rgba(110, 231, 183, 0.72);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(6, 182, 212, 0.20));
+      color: var(--mint);
+    }
+    .chip-3d.voice-off { opacity: 0.72; }
+    .chip-3d.install-chip {
+      border-top-color: rgba(125, 211, 252, 0.78);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.42), rgba(6, 182, 212, 0.34));
+      color: #ffffff;
+    }
+
+    .segment-3d {
+      background: var(--seg-bg);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border-hi); border-radius: 999px; padding: 5px;
+      display: grid; gap: 5px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.30), inset 0 2px 5px rgba(0, 0, 0, 0.35);
+    }
+    .segment-2 { grid-template-columns: repeat(2, 1fr); max-width: 430px; margin: 12px auto 16px; }
+    .segment-4 { grid-template-columns: repeat(4, 1fr); border-radius: 18px; }
+    .seg-btn {
+      appearance: none; border: 0; background: transparent; color: var(--text-sub);
+      border-radius: 999px; padding: 9px 12px; font: inherit; font-size: 13px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.12s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .segment-4 .seg-btn { border-radius: 13px; padding: 8px 6px; font-size: 12px; }
+    .seg-btn.active {
+      background: var(--seg-active); color: var(--seg-active-text);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.25), 0 2px 0 var(--glass-lip), inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .hero-flex { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 700;
+      background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(52, 211, 153, 0.5); color: var(--mint);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+    .hero-badge.manual { background: rgba(245, 158, 11, 0.18); border-color: rgba(251, 191, 36, 0.5); color: var(--amber); }
+    .hero-title { margin: 10px 0 6px; font-size: 24px; font-weight: 800; line-height: 1.25; }
+    .hero-desc { margin: 0; font-size: 13.5px; color: var(--text-sub); max-width: 540px; }
+
+    .speed-orb-3d {
+      width: 140px; height: 140px; border-radius: 999px; flex-shrink: 0;
+      background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.42), rgba(56, 189, 248, 0.20) 48%, rgba(15, 23, 42, 0.45) 100%);
+      border-top: 2px solid rgba(255, 255, 255, 0.72);
+      border-left: 2px solid rgba(255, 255, 255, 0.50);
+      border-right: 1.5px solid rgba(56, 189, 248, 0.55);
+      border-bottom: 2px solid rgba(56, 189, 248, 0.65);
+      box-shadow: 0 16px 32px rgba(6, 182, 212, 0.30), 0 5px 0 rgba(56, 189, 248, 0.26), inset 0 4px 12px rgba(255, 255, 255, 0.45), inset 0 -6px 14px rgba(0, 0, 0, 0.35);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 10px; transition: transform 0.2s ease;
+    }
+    .speed-orb-3d.pop { transform: scale(1.07); }
+    .orb-tag { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; color: var(--mint); }
+    .orb-speed { font-size: 21px; font-weight: 800; line-height: 1.15; margin-top: 3px; }
+    .orb-sub { font-size: 11px; color: var(--text-sub); margin-top: 3px; }
+
+    .stat-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .stat-val { display: block; font-size: 22px; font-weight: 800; margin-top: 4px; }
+    .section-title { margin: 0 0 12px; font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+
+    .pkg-card { display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
+    .pkg-card.popular {
+      border-top-color: rgba(125, 211, 252, 0.85);
+      border-left-color: rgba(125, 211, 252, 0.72);
+      box-shadow: 0 16px 32px rgba(56, 189, 248, 0.22), 0 4px 0 rgba(56, 189, 248, 0.35), var(--glass-inner-hi), var(--glass-inner-lo);
+    }
+    .pkg-tag {
+      display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em;
+      padding: 3px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.4); color: var(--accent);
+    }
+    .pkg-tag.pop-tag { background: linear-gradient(135deg, #2563eb, #06b6d4); color: #ffffff; border-color: rgba(255, 255, 255, 0.5); }
+    .pkg-name { margin: 10px 0 4px; font-size: 18px; font-weight: 800; }
+    .pkg-price { font-size: 28px; font-weight: 800; color: var(--amber); line-height: 1.1; }
+    .pkg-meta { margin: 10px 0 14px; font-size: 12.5px; color: var(--text-sub); line-height: 1.85; }
+
+    .wallet-card {
+      border-radius: 20px; padding: 15px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.45);
+      border-left: 1.5px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28), 0 4px 0 rgba(255, 255, 255, 0.12), inset 0 1.5px 1px rgba(255, 255, 255, 0.38);
+    }
+    .wallet-bkash { background: linear-gradient(135deg, rgba(219, 39, 119, 0.34), rgba(157, 23, 77, 0.18)); }
+    .wallet-nagad { background: linear-gradient(135deg, rgba(234, 88, 12, 0.34), rgba(154, 52, 18, 0.18)); }
+    .wallet-label { font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.9; }
+    .wallet-num { font-size: 18px; font-weight: 800; letter-spacing: 0.04em; margin-top: 2px; }
+
+    .field { display: block; font-size: 12.5px; font-weight: 600; color: var(--text-sub); }
+    .input-3d {
+      display: block; width: 100%; margin-top: 6px; padding: 12px 13px;
+      background: var(--input-bg); color: var(--text-main);
+      border: 1px solid var(--input-border); border-radius: 13px;
+      font: inherit; font-size: 14px;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.25);
+      transition: border-color 0.15s ease;
+    }
+    .input-3d:focus { outline: none; border-color: var(--accent); }
+    select.input-3d option { background: #0b132b; color: #f8fafc; }
+
+    .notice {
+      border-radius: 15px; padding: 12px 14px; font-size: 12.5px; line-height: 1.6;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.34); color: var(--text-sub);
+    }
+    .notice.ok { background: rgba(16, 185, 129, 0.15); border-color: rgba(52, 211, 153, 0.45); color: var(--mint); }
+    .notice.warn { background: rgba(245, 158, 11, 0.15); border-color: rgba(251, 191, 36, 0.45); color: var(--amber); }
+
+    .list-item {
+      background: rgba(8, 14, 34, 0.42);
+      border-top: 1px solid var(--glass-border-hi);
+      border-left: 1px solid var(--glass-border-lo);
+      border-right: 1px solid var(--glass-border-lo);
+      border-bottom: 1px solid var(--glass-border-lo);
+      border-radius: 16px; padding: 13px 14px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+    }
+    [data-theme="ice"] .list-item { background: rgba(255, 255, 255, 0.72); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    }
+    .badge-ok { background: rgba(16, 185, 129, 0.20); color: var(--mint); border: 1px solid rgba(52, 211, 153, 0.42); }
+    .badge-warn { background: rgba(245, 158, 11, 0.20); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.42); }
+    .badge-bad { background: rgba(244, 63, 94, 0.20); color: var(--rose); border: 1px solid rgba(251, 113, 133, 0.42); }
+
+    /* AI Connected Result Card */
+    .ai-connected-card {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.22), rgba(6, 182, 212, 0.18));
+      border-top: 1.5px solid rgba(110, 231, 183, 0.72);
+      border-radius: 20px; padding: 16px;
+      box-shadow: 0 12px 26px rgba(5, 150, 105, 0.22), inset 0 1.5px 1px rgba(255, 255, 255, 0.4);
+    }
+    .voucher-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 12px;
+      background: rgba(5, 10, 26, 0.55); border: 1px dashed rgba(110, 231, 183, 0.7);
+      font-family: 'Inter', monospace; font-size: 17px; font-weight: 800; letter-spacing: 0.1em; color: var(--amber);
+    }
+
+    /* PIN Pad */
+    .pin-dots { display: flex; justify-content: center; gap: 14px; margin: 18px 0 22px; }
+    .pin-dot {
+      width: 15px; height: 15px; border-radius: 999px;
+      border: 2px solid var(--glass-border-hi); background: transparent;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .pin-dot.filled { background: var(--accent); border-color: var(--accent); transform: scale(1.18); box-shadow: 0 0 12px var(--accent); }
+    .pin-grid { display: grid; grid-template-columns: repeat(3, 70px); justify-content: center; gap: 12px; }
+    .pin-key {
+      width: 70px; height: 70px; border-radius: 999px;
+      border-top: 1.5px solid var(--glass-border-hi);
+      border-left: 1px solid var(--glass-border-hi);
+      border-right: 1px solid var(--glass-border-lo);
+      border-bottom: 1px solid var(--glass-border-lo);
+      background: var(--glass-bg); color: var(--text-main);
+      font: inherit; font-size: 22px; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.30), 0 3px 0 var(--glass-lip), var(--glass-inner-hi);
+      transition: transform 0.1s ease;
+    }
+    .pin-key:active { transform: translateY(2px) scale(0.94); }
+
+    /* Toggle Switch */
+    .switch-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; border-radius: 16px; background: rgba(8, 14, 34, 0.38);
+      border: 1px solid var(--glass-border-lo);
+    }
+    [data-theme="ice"] .switch-row { background: rgba(255, 255, 255, 0.65); }
+    .toggle { position: relative; width: 50px; height: 28px; flex-shrink: 0; }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider {
+      position: absolute; inset: 0; border-radius: 999px; cursor: pointer;
+      background: rgba(148, 163, 184, 0.38); border: 1px solid var(--glass-border-hi);
+      transition: background 0.2s ease;
+    }
+    .toggle-slider::before {
+      content: ""; position: absolute; width: 22px; height: 22px; left: 2px; top: 2px;
+      border-radius: 999px; background: #ffffff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease;
+    }
+    .toggle input:checked + .toggle-slider { background: linear-gradient(135deg, #10b981, #06b6d4); }
+    .toggle input:checked + .toggle-slider::before { transform: translateX(22px); }
+
+    /* Floating Bottom Dock */
+    .bottom-dock {
+      position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+      z-index: 40; width: min(94vw, 460px);
+      background: var(--glass-solid);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-top: 1.5px solid var(--glass-border-hi);
+      border-left: 1px solid var(--glass-border-hi);
+      border-right: 1px solid var(--glass-border-lo);
+      border-bottom: 1px solid var(--glass-border-lo);
+      border-radius: 999px; padding: 6px 10px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.50), 0 4px 0 var(--glass-lip), var(--glass-inner-hi);
+    }
+    .dock-btn {
+      appearance: none; border: 0; background: transparent; color: var(--text-sub);
+      border-radius: 999px; padding: 7px 4px; font: inherit; font-size: 11px; font-weight: 700;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .dock-btn .ico { font-size: 17px; line-height: 1; }
+    .dock-btn.active {
+      background: var(--seg-active); color: var(--seg-active-text);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    /* Live 3D AI Voice Bar */
+    #aiVoiceBar {
+      position: fixed; left: 50%; bottom: 82px; transform: translateX(-50%) translateY(16px);
+      z-index: 45; width: min(94vw, 460px);
+      padding: 10px 14px; border-radius: 20px;
+      display: flex; align-items: center; gap: 10px;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #aiVoiceBar.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+    .wave { display: flex; align-items: center; gap: 3px; height: 18px; flex-shrink: 0; }
+    .wave span {
+      width: 3px; height: 6px; border-radius: 99px; background: var(--mint);
+      animation: waveBar 0.75s ease-in-out infinite;
+    }
+    .wave span:nth-child(2) { animation-delay: 0.15s; }
+    .wave span:nth-child(3) { animation-delay: 0.3s; }
+    .wave span:nth-child(4) { animation-delay: 0.45s; }
+    @keyframes waveBar { 0%, 100% { height: 5px; } 50% { height: 18px; } }
+
+    /* Floating 3D Toast */
+    #toastBox {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-18px);
+      z-index: 80; max-width: 92vw;
+      padding: 11px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #toastBox.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Floating AI Help Button */
+    #aiChatFab {
+      position: fixed; right: 14px; bottom: 84px; z-index: 42;
+      border-radius: 999px; padding: 11px 15px; font-size: 13px;
+    }
+
+    /* Modals & Drawers */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 70;
+      background: rgba(2, 6, 23, 0.72);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-card { width: min(94vw, 440px); padding: 20px; max-height: 90vh; overflow-y: auto; }
+    .ai-step-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 14px; font-size: 13px; font-weight: 600;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--glass-border-lo);
+      opacity: 0.45; transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+    .ai-step-item.active { opacity: 1; border-color: var(--accent); }
+    .ai-step-item.done { opacity: 1; border-color: var(--mint); color: var(--mint); }
+
+    .chat-messages { max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 4px 0; }
+    .chat-bubble { max-width: 88%; padding: 10px 13px; border-radius: 16px; font-size: 13px; line-height: 1.5; }
+    .chat-bot { align-self: flex-start; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .chat-user { align-self: flex-end; background: linear-gradient(135deg, #2563eb, #4f46e5); color: #ffffff; }
+
+    @media (max-width: 780px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-flex { flex-direction: column; text-align: center; }
+      .hero-desc { margin: 0 auto; }
+    }
+    @media (max-width: 560px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .grid-2.keep-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-title { font-size: 21px; }
+      .brand-title { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="staticBgLayer"></div>
+  <img id="customBgImg" alt="">
+  <div id="customBgOverlay"></div>
+
+  <!-- 3D Floating Toast -->
+  <div id="toastBox" class="glass-solid-3d"></div>
+
+  <!-- Live 3D AI Voice Bar -->
+  <div id="aiVoiceBar" class="glass-solid-3d">
+    <div class="wave"><span></span><span></span><span></span><span></span></div>
+    <div class="flex-1" style="font-size:12.5px;font-weight:600;line-height:1.35;" id="aiVoiceText">AI ভয়েস প্রস্তুত...</div>
+    <button type="button" class="btn-3d btn-sm" onclick="AIVoice.replay()" title="আবার শুনুন">🔁</button>
+    <button type="button" class="btn-3d btn-sm" onclick="AIVoice.stop()" title="থামান">✕</button>
+  </div>
+
+  <!-- Floating AI Help Button -->
+  <button type="button" id="aiChatFab" class="btn-3d btn-primary" onclick="openAiChat()">🤖 AI হেল্প</button>
+
+  <!-- ==================== HEADER ==================== -->
+  <header>
+    <div class="container">
+      <div class="header-inner">
+        <div class="brand-wrap">
+          <div class="brand-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M2 8.5a15 15 0 0 1 20 0"></path>
+              <path d="M5.5 12.5a10 10 0 0 1 13 0"></path>
+              <path d="M9 16.5a5 5 0 0 1 6 0"></path>
+              <circle cx="12" cy="19.5" r="1.3" fill="#ffe23d" stroke="none"></circle>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 id="headerBrandName" class="brand-title">Home 🏡 WiFi</h1>
+              <span class="pro-badge-3d">PRO</span>
+            </div>
+            <p class="brand-sub">স্মার্ট ইন্টারনেট · AI Auto-Connect · 3D গ্লাস</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" id="installAppBtn" class="chip-3d install-chip" onclick="triggerInstallApp()">📲 অ্যাপ ইনস্টল</button>
+          <button type="button" id="voiceToggleBtn" class="chip-3d voice-on" onclick="toggleVoice()">🔊 ভয়েস ON</button>
+          <button type="button" class="chip-3d" onclick="testVoice()">🎙️ টেস্ট</button>
+          <button type="button" class="chip-3d" onclick="openPhotoModal()">📷 ছবি</button>
+          <button type="button" id="themeBtn" class="chip-3d" onclick="cycleTheme()">🌙 Dark</button>
+        </div>
+      </div>
+
+      <!-- First-Visit Voice Unlock Banner -->
+      <div id="voiceUnlockBanner" class="glass-3d voice-unlock-bar">
+        <div style="font-size:13px;font-weight:700;">🎙️ প্রতিটি ধাপে বাংলায় AI ভয়েস গাইডেন্স শুনতে চালু করুন</div>
+        <button type="button" class="btn-3d btn-primary btn-sm" onclick="unlockVoiceNow()">🔊 বাংলা AI ভয়েস চালু করুন</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN ==================== -->
+  <main class="container">
+    <!-- Top View Switcher -->
+    <div class="segment-3d segment-2">
+      <button type="button" class="seg-btn active" data-view="customer" onclick="switchView('customer')">🌐 Customer Portal</button>
+      <button type="button" class="seg-btn" data-view="admin" onclick="switchView('admin')">⚙️ Admin Dashboard</button>
+    </div>
+
+    <!-- ==================== CUSTOMER PORTAL ==================== -->
+    <section id="view-customer" class="stack">
+      <!-- Hero Card -->
+      <div class="glass-3d">
+        <div class="hero-flex">
+          <div>
+            <span id="heroAiBadge" class="hero-badge">🤖 AI Auto-Connect চালু আছে</span>
+            <h2 class="hero-title">আপনার পছন্দের WiFi প্যাকেজ বেছে নিন</h2>
+            <p class="hero-desc">প্যাকেজ সিলেক্ট করে bKash বা Nagad-এ পেমেন্ট করুন। AI সাথে সাথে যাচাই করে প্যাকেজ চালু করে দেবে এবং WhatsApp-এ অর্ডার পাঠানোর সুবিধা থাকবে।</p>
+          </div>
+          <div id="crystalOrb" class="speed-orb-3d">
+            <span class="orb-tag">SELECTED SPEED</span>
+            <strong id="orbSpeed" class="orb-speed">20 MB/s</strong>
+            <span id="orbPkgMeta" class="orb-sub">Premium · ৳৩৫০</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="grid-3">
+        <div class="glass-3d glass-3d-sm">
+          <span class="stat-label">সার্ভিস অবস্থা</span>
+          <strong class="stat-val" style="color:var(--mint);">● চালু</strong>
+        </div>
+        <div class="glass-3d glass-3d-sm">
+          <span class="stat-label">রাউটার মডেল</span>
+          <strong id="statRouterName" class="stat-val" style="color:var(--accent);">Tenda F3</strong>
+        </div>
+        <div class="glass-3d glass-3d-sm">
+          <span class="stat-label">পেমেন্ট ও সাপোর্ট</span>
+          <strong class="stat-val" style="color:var(--amber);">bKash / Nagad</strong>
+        </div>
+      </div>
+
+      <!-- Packages Grid -->
+      <div>
+        <h2 class="section-title"><span>📦</span> ইন্টারনেট প্যাকেজ</h2>
+        <div id="customerPackagesGrid" class="grid-4"></div>
+      </div>
+
+      <!-- Payment Request Panel -->
+      <div id="paymentSection" class="glass-3d">
+        <h2 class="section-title"><span>💳</span> পেমেন্ট ও AI কানেক্ট</h2>
+
+        <div class="grid-2 mb-3">
+          <div class="wallet-card wallet-bkash">
+            <div>
+              <div class="wallet-label">bKash (Send Money)</div>
+              <div id="displayBkash" class="wallet-num">01975-912864</div>
+            </div>
+            <button type="button" class="btn-3d btn-bkash" onclick="copyPaymentNumber('bkash')">কপি</button>
+          </div>
+          <div class="wallet-card wallet-nagad">
+            <div>
+              <div class="wallet-label">Nagad (Send Money)</div>
+              <div id="displayNagad" class="wallet-num">01611-968712</div>
+            </div>
+            <button type="button" class="btn-3d btn-nagad" onclick="copyPaymentNumber('nagad')">কপি</button>
+          </div>
+        </div>
+
+        <div class="notice mb-4">
+          💡 ওপরের নম্বরে টাকা পাঠানোর পর <b>Transaction ID (TrxID)</b> নিচে দিয়ে সাবমিট করুন। AI সাথে সাথে যাচাই করে ভাউচার তৈরি করবে এবং আপনি এক ট্যাপেই <b>WhatsApp</b>-এ অর্ডার পাঠাতে পারবেন।
+        </div>
+
+        <form id="paymentForm" class="stack-sm">
+          <div class="grid-2">
+            <label class="field">আপনার নাম *
+              <input type="text" name="name" required placeholder="যেমন: রাকিব হাসান" class="input-3d">
+            </label>
+            <label class="field">মোবাইল নম্বর *
+              <input type="tel" name="phone" required placeholder="01XXXXXXXXX" class="input-3d">
+            </label>
+            <label class="field">প্যাকেজ নির্বাচন করুন *
+              <select name="pkgId" id="paymentPkgSelect" required class="input-3d" onchange="onPackageDropdownChange()"></select>
+            </label>
+            <label class="field">পেমেন্ট মাধ্যম *
+              <select name="method" required class="input-3d">
+                <option value="bKash">bKash</option>
+                <option value="Nagad">Nagad</option>
+              </select>
+            </label>
+            <label class="field span-full">Transaction ID (TrxID) *
+              <input type="text" name="trx" required placeholder="যেমন: 9K8L7M6N5P" class="input-3d" style="text-transform:uppercase;">
+            </label>
+          </div>
+          <button type="submit" id="submitPayBtn" class="btn-3d btn-primary w-full mt-2" style="padding:14px;font-size:15px;">
+            🤖 পেমেন্ট যাচাই ও কানেক্ট করুন
+          </button>
+        </form>
+
+        <div id="paymentFormFeedback" class="mt-4 hidden"></div>
+      </div>
+
+      <!-- Lookup Panel -->
+      <div class="glass-3d">
+        <h2 class="section-title"><span>🔎</span> আমার রিকোয়েস্ট ও মেয়াদ দেখুন</h2>
+        <div class="flex gap-2 flex-wrap">
+          <input type="tel" id="lookupPhoneInput" placeholder="আপনার মোবাইল নম্বর লিখুন (যেমন: 019...)" class="input-3d flex-1" style="margin-top:0;">
+          <button type="button" class="btn-3d btn-sky" onclick="lookupRequests()">অবস্থা দেখুন</button>
+        </div>
+        <div id="lookupResults" class="stack-sm mt-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN DASHBOARD ==================== -->
+    <section id="view-admin" class="hidden stack">
+      <!-- PIN Lock Screen -->
+      <div id="adminLockScreen" class="glass-3d text-center" style="max-width:390px;margin:10px auto;">
+        <div style="font-size:36px;">🔐</div>
+        <h2 style="margin:8px 0 4px;font-size:20px;font-weight:800;">Admin প্যানেল লক করা আছে</h2>
+        <p style="margin:0;font-size:13px;color:var(--text-sub);">প্রবেশ করতে আপনার ৪-সংখ্যার পিন দিন</p>
+        <div class="pin-dots" id="pinDots">
+          <span class="pin-dot"></span><span class="pin-dot"></span>
+          <span class="pin-dot"></span><span class="pin-dot"></span>
+        </div>
+        <div class="pin-grid">
+          <button type="button" class="pin-key" onclick="pinPress('1')">1</button>
+          <button type="button" class="pin-key" onclick="pinPress('2')">2</button>
+          <button type="button" class="pin-key" onclick="pinPress('3')">3</button>
+          <button type="button" class="pin-key" onclick="pinPress('4')">4</button>
+          <button type="button" class="pin-key" onclick="pinPress('5')">5</button>
+          <button type="button" class="pin-key" onclick="pinPress('6')">6</button>
+          <button type="button" class="pin-key" onclick="pinPress('7')">7</button>
+          <button type="button" class="pin-key" onclick="pinPress('8')">8</button>
+          <button type="button" class="pin-key" onclick="pinPress('9')">9</button>
+          <button type="button" class="pin-key" style="font-size:15px;" onclick="pinClear()">C</button>
+          <button type="button" class="pin-key" onclick="pinPress('0')">0</button>
+          <button type="button" class="pin-key" style="font-size:18px;" onclick="pinBackspace()">⌫</button>
+        </div>
+        <div class="notice warn mt-4" style="display:inline-block;padding:7px 14px;">ডেমো ডিফল্ট পিন: <b>9832</b></div>
+      </div>
+
+      <!-- Unlocked Admin Dashboard -->
+      <div id="adminDashboardContent" class="hidden stack">
+        <div class="glass-3d flex items-center justify-between flex-wrap gap-3">
+          <div>
+            <h2 style="margin:0;font-size:21px;font-weight:800;">⚙️ Admin Dashboard</h2>
+            <p style="margin:2px 0 0;font-size:13px;color:var(--text-sub);">পেমেন্ট, গ্রাহক, প্যাকেজ, WhatsApp ও AI সেটিংস</p>
+          </div>
+          <button type="button" class="btn-3d btn-bad btn-sm" onclick="lockAdmin()">🔒 লক করুন</button>
+        </div>
+
+        <div class="grid-4">
+          <div class="glass-3d glass-3d-sm"><span class="stat-label">অনুমোদিত আয়</span><strong id="adminStatRevenue" class="stat-val" style="color:var(--amber);">৳০</strong></div>
+          <div class="glass-3d glass-3d-sm"><span class="stat-label">মোট গ্রাহক</span><strong id="adminStatUsers" class="stat-val" style="color:var(--accent);">০</strong></div>
+          <div class="glass-3d glass-3d-sm"><span class="stat-label">Active গ্রাহক</span><strong id="adminStatActive" class="stat-val" style="color:var(--mint);">০</strong></div>
+          <div class="glass-3d glass-3d-sm"><span class="stat-label">Pending রিকোয়েস্ট</span><strong id="adminStatPending" class="stat-val" style="color:var(--rose);">০</strong></div>
+        </div>
+
+        <div class="segment-3d segment-4">
+          <button type="button" class="seg-btn active" data-tab="requests" onclick="switchAdminTab('requests')">📩 Requests</button>
+          <button type="button" class="seg-btn" data-tab="users" onclick="switchAdminTab('users')">👥 Users</button>
+          <button type="button" class="seg-btn" data-tab="packages" onclick="switchAdminTab('packages')">📦 Packages</button>
+          <button type="button" class="seg-btn" data-tab="settings" onclick="switchAdminTab('settings')">⚙️ Settings</button>
+        </div>
+
+        <!-- TAB: REQUESTS -->
+        <div id="tab-requests" class="glass-3d">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+            <h3 class="section-title" style="margin:0;">📩 পেমেন্ট রিকোয়েস্ট</h3>
+            <div class="flex gap-2">
+              <button type="button" id="filterPendingBtn" class="btn-3d btn-sky btn-sm" onclick="setRequestFilter('pending')">Pending</button>
+              <button type="button" id="filterAllBtn" class="btn-3d btn-sm" onclick="setRequestFilter('all')">সব হিস্ট্রি</button>
+            </div>
+          </div>
+          <div id="adminRequestList" class="stack-sm"></div>
+        </div>
+
+        <!-- TAB: USERS -->
+        <div id="tab-users" class="glass-3d hidden">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+            <h3 class="section-title" style="margin:0;">👥 গ্রাহক তালিকা</h3>
+            <input type="text" id="userSearchInput" oninput="renderUsers()" placeholder="নাম বা মোবাইল দিয়ে খুঁজুন..." class="input-3d" style="margin-top:0;max-width:260px;">
+          </div>
+          <div id="adminUserList" class="stack-sm"></div>
+        </div>
+
+        <!-- TAB: PACKAGES -->
+        <div id="tab-packages" class="glass-3d hidden stack">
+          <div>
+            <h3 class="section-title">➕ নতুন প্যাকেজ যোগ করুন</h3>
+            <form id="addPackageForm" class="grid-4">
+              <label class="field">প্যাকেজের নাম
+                <input type="text" name="name" required placeholder="Super Fast" class="input-3d">
+              </label>
+              <label class="field">মূল্য (৳)
+                <input type="number" name="price" min="1" required placeholder="200" class="input-3d">
+              </label>
+              <label class="field">মেয়াদ (দিন)
+                <input type="number" name="days" min="1" required placeholder="15" class="input-3d">
+              </label>
+              <label class="field">স্পিড লিমিট
+                <select name="speed" required class="input-3d">
+                  <option value="5 MB/s">5 MB/s</option>
+                  <option value="10 MB/s">10 MB/s</option>
+                  <option value="20 MB/s">20 MB/s</option>
+                  <option value="Manual">Manual</option>
+                  <option value="No Limit">No Limit</option>
+                </select>
+              </label>
+              <div class="span-full">
+                <button type="submit" class="btn-3d btn-primary">প্যাকেজ যোগ করুন</button>
+              </div>
+            </form>
+          </div>
+          <div>
+            <h3 class="section-title">📦 বর্তমান প্যাকেজসমূহ</h3>
+            <div id="adminPackageList" class="stack-sm"></div>
+          </div>
+        </div>
+
+        <!-- TAB: SETTINGS -->
+        <div id="tab-settings" class="glass-3d hidden stack">
+          <h3 class="section-title" style="margin:0;">⚙️ ব্যবসার ও সিস্টেম সেটিংস</h3>
+
+          <div class="switch-row">
+            <div>
+              <div style="font-weight:700;font-size:14px;">🤖 AI Auto-Connect Engine</div>
+              <div style="font-size:12px;color:var(--text-sub);">চালু থাকলে পেমেন্টের পর AI অটোমেটিক প্যাকেজ চালু ও ভাউচার তৈরি করবে।</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="setAiAuto" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="switch-row">
+            <div>
+              <div style="font-weight:700;font-size:14px;">💬 WhatsApp অর্ডার বাটন</div>
+              <div style="font-size:12px;color:var(--text-sub);">কাস্টমার ফর্ম সাবমিট করলেই WhatsApp-এ অর্ডার পাঠানোর বাটন দেখাবে।</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="setWaEnabled" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label class="field">ব্যবসার নাম
+              <input type="text" id="setShopName" class="input-3d">
+            </label>
+            <label class="field">রাউটার মডেল
+              <input type="text" id="setRouterName" class="input-3d">
+            </label>
+            <label class="field">bKash নম্বর
+              <input type="text" id="setBkash" class="input-3d">
+            </label>
+            <label class="field">Nagad নম্বর
+              <input type="text" id="setNagad" class="input-3d">
+            </label>
+            <label class="field">WhatsApp নম্বর (অর্ডার রিসিভের জন্য)
+              <input type="tel" id="setWhatsapp" placeholder="01975912864" class="input-3d">
+            </label>
+            <label class="field">নতুন Admin পিন (৪ সংখ্যা)
+              <input type="password" id="setNewPin" inputmode="numeric" maxlength="4" placeholder="পরিবর্তন না করলে খালি রাখুন" class="input-3d">
+            </label>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="btn-3d btn-primary" onclick="saveSettings()">💾 সেটিংস সংরক্ষণ করুন</button>
+            <button type="button" class="btn-3d btn-sky" onclick="openPhotoModal()">📷 ব্যাকগ্রাউন্ড ছবি পরিবর্তন</button>
+            <button type="button" class="btn-3d btn-bad" onclick="resetDemoData()">🗑️ ডেমো ডেটা রিসেট</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FLOATING BOTTOM DOCK ==================== -->
+  <nav class="bottom-dock">
+    <button type="button" class="dock-btn active" data-view="customer" onclick="switchView('customer')"><span class="ico">🌐</span>Customer</button>
+    <button type="button" class="dock-btn" data-view="admin" onclick="switchView('admin')"><span class="ico">📊</span>Admin</button>
+    <button type="button" class="dock-btn" onclick="triggerInstallApp()"><span class="ico">📲</span>অ্যাপ</button>
+    <button type="button" class="dock-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="ico">⬆️</span>Top</button>
+  </nav>
+
+  <!-- ==================== MODAL: AI VERIFICATION ==================== -->
+  <div id="aiVerifyModal" class="modal-backdrop hidden">
+    <div class="glass-solid-3d modal-card text-center stack-sm">
+      <div style="font-size:40px;">🤖</div>
+      <h3 style="margin:0;font-size:19px;font-weight:800;">AI Auto-Connect যাচাই চলছে...</h3>
+      <p style="margin:0;font-size:12.5px;color:var(--text-sub);">অনুগ্রহ করে কয়েক সেকেন্ড অপেক্ষা করুন</p>
+      <div class="stack-sm mt-3" style="text-align:left;">
+        <div id="aiStep1" class="ai-step-item">⏳ ১. Transaction ID ও ফরম্যাট যাচাই হচ্ছে...</div>
+        <div id="aiStep2" class="ai-step-item">⏳ ২. প্যাকেজ ও স্পিড প্রোফাইল কনফিগার হচ্ছে...</div>
+        <div id="aiStep3" class="ai-step-item">⏳ ৩. অটোমেটিক ভাউচার কোড তৈরি হচ্ছে...</div>
+        <div id="aiStep4" class="ai-step-item">⏳ ৪. আপনার WiFi সংযোগ চালু হচ্ছে...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BACKGROUND PHOTO ==================== -->
+  <div id="photoModal" class="modal-backdrop hidden" onclick="if(event.target===this)closePhotoModal()">
+    <div class="glass-solid-3d modal-card stack-sm">
+      <div class="flex items-center justify-between">
+        <h3 style="margin:0;font-size:17px;font-weight:800;">📷 ব্যাকগ্রাউন্ড ছবি সেট করুন</h3>
+        <button type="button" class="btn-3d btn-sm" onclick="closePhotoModal()">✕</button>
+      </div>
+      <p style="margin:0;font-size:12.5px;color:var(--text-sub);">আপনার নিজের পছন্দের ছবি ব্যাকগ্রাউন্ডে সেট করুন। এটি অটোমেটিক কম্প্রেস হয়ে দ্রুত লোড হবে।</p>
+      <input type="file" id="bgPhotoInput" accept="image/*" class="input-3d" onchange="handlePhotoUpload(event)">
+      <label class="field">ছবির ব্লার (Blur): <span id="blurValLabel">4px</span>
+        <input type="range" id="bgBlurRange" min="0" max="16" value="4" class="w-full" oninput="updateBgSliders()">
+      </label>
+      <label class="field">ডার্কনেস ওভারলে: <span id="darkValLabel">55%</span>
+        <input type="range" id="bgDarkRange" min="10" max="85" value="55" class="w-full" oninput="updateBgSliders()">
+      </label>
+      <div class="flex gap-2 mt-2">
+        <button type="button" class="btn-3d btn-primary flex-1" onclick="closePhotoModal()">✅ সম্পন্ন</button>
+        <button type="button" class="btn-3d btn-bad" onclick="removeBgPhoto()">ছবি মুছুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PWA INSTALL GUIDE ==================== -->
+  <div id="installModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeInstallModal()">
+    <div class="glass-solid-3d modal-card stack-sm">
+      <div class="flex items-center justify-between">
+        <h3 style="margin:0;font-size:17px;font-weight:800;">📲 মোবাইল অ্যাপ ইনস্টল গাইড</h3>
+        <button type="button" class="btn-3d btn-sm" onclick="closeInstallModal()">✕</button>
+      </div>
+      <div class="notice">
+        <b>Android Chrome-এ ২ ধাপে ইনস্টল করুন:</b><br>
+        ১. ব্রাউজারের ওপরে ডানদিকের <b>৩-ডট (⋮)</b> মেনুতে ট্যাপ করুন।<br>
+        ২. <b>Install app</b> অথবা <b>Add to Home screen</b> সিলেক্ট করে <b>Install</b> দিন।
+      </div>
+      <div class="notice ok">
+        <b>iPhone (Safari)-এ:</b> নিচের <b>Share</b> বাটনে ট্যাপ করে <b>Add to Home Screen</b> সিলেক্ট করুন।
+      </div>
+      <button type="button" class="btn-3d btn-primary w-full" onclick="closeInstallModal()">বুঝেছি</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: AI HELP CHAT ==================== -->
+  <div id="aiChatModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeAiChat()">
+    <div class="glass-solid-3d modal-card stack-sm">
+      <div class="flex items-center justify-between">
+        <h3 style="margin:0;font-size:17px;font-weight:800;">🤖 Home WiFi AI হেল্প</h3>
+        <button type="button" class="btn-3d btn-sm" onclick="closeAiChat()">✕</button>
+      </div>
+      <div id="chatMessages" class="chat-messages"></div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" class="btn-3d btn-sm" onclick="askAiQuick('প্যাকেজ')">📦 প্যাকেজ</button>
+        <button type="button" class="btn-3d btn-sm" onclick="askAiQuick('পেমেন্ট নম্বর')">💳 নম্বর</button>
+        <button type="button" class="btn-3d btn-sm" onclick="askAiQuick('স্ট্যাটাস')">🔎 স্ট্যাটাস</button>
+        <button type="button" class="btn-3d btn-whatsapp btn-sm" onclick="openDirectWhatsApp()">💬 WhatsApp</button>
+      </div>
+      <form id="aiChatForm" class="flex gap-2">
+        <input type="text" id="aiChatInput" placeholder="যেকোনো প্রশ্ন লিখুন..." class="input-3d flex-1" style="margin-top:0;">
+        <button type="submit" class="btn-3d btn-primary btn-sm">পাঠান</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. PWA MANIFEST & INSTALL PROMPT
+    ========================================================================= */
+    let deferredInstallPrompt = null;
+
+    (function setupManifest() {
+      const iconSvg = document.getElementById('dynamicIcon').href;
+      const manifest = {
+        name: 'Home WiFi PRO',
+        short_name: 'Home WiFi',
+        description: 'স্মার্ট ইন্টারনেট, AI Auto-Connect ও স্পিড কন্ট্রোল',
+        start_url: './',
+        display: 'standalone',
+        background_color: '#050918',
+        theme_color: '#050918',
+        icons: [
+          { src: iconSvg, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: iconSvg, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+        ]
+      };
+      try {
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        document.getElementById('dynamicManifest').href = URL.createObjectURL(blob);
+      } catch (e) {}
+    })();
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    function triggerInstallApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then((choice) => {
+          if (choice.outcome === 'accepted') {
+            showToast('📲 অ্যাপ ইনস্টল শুরু হয়েছে!');
+            AIVoice.speak('অ্যাপ ইনস্টল শুরু হয়েছে। ধন্যবাদ।');
+          }
+          deferredInstallPrompt = null;
+        });
+      } else {
+        document.getElementById('installModal').classList.remove('hidden');
+        AIVoice.speak('মোবাইল অ্যাপ ইনস্টল করতে ক্রোমের তিন ডট মেনু থেকে ইনস্টল অ্যাপ অথবা অ্যাড টু হোম স্ক্রিন সিলেক্ট করুন।');
+      }
+    }
+
+    function closeInstallModal() {
+      document.getElementById('installModal').classList.add('hidden');
+    }
+
+    /* =========================================================================
+       2. ANDROID-COMPATIBLE BENGALI AI VOICE ENGINE
+    ========================================================================= */
+    const AIVoice = {
+      enabled: true,
+      unlocked: false,
+      lastText: 'স্বাগতম হোম ওয়াইফাই প্রো-তে। আপনার পছন্দের ইন্টারনেট প্যাকেজ বেছে নিন।',
+      hideTimer: null,
+      voices: [],
+      init() {
+        if ('speechSynthesis' in window) {
+          const load = () => { this.voices = window.speechSynthesis.getVoices() || []; };
+          load();
+          window.speechSynthesis.onvoiceschanged = load;
+        }
+      },
+      pickBanglaVoice() {
+        const list = this.voices.length ? this.voices : (('speechSynthesis' in window) ? window.speechSynthesis.getVoices() : []);
+        return list.find(v => /bn[-_]?BD/i.test(v.lang)) ||
+               list.find(v => /bn/i.test(v.lang)) ||
+               list.find(v => /bengali|bangla/i.test(v.name)) || null;
+      },
+      showBar(text) {
+        const bar = document.getElementById('aiVoiceBar');
+        document.getElementById('aiVoiceText').textContent = text;
+        bar.classList.add('show');
+        clearTimeout(this.hideTimer);
+        this.hideTimer = setTimeout(() => bar.classList.remove('show'), Math.max(3800, text.length * 85));
+      },
+      speak(text) {
+        if (!this.enabled || !text) return;
+        this.lastText = text;
+        this.showBar(text);
+        if (!('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'bn-BD';
+          u.rate = 0.98;
+          u.pitch = 1.0;
+          const v = this.pickBanglaVoice();
+          if (v) u.voice = v;
+          u.onend = () => {
+            clearTimeout(this.hideTimer);
+            this.hideTimer = setTimeout(() => document.getElementById('aiVoiceBar').classList.remove('show'), 1400);
+          };
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      },
+      replay() { this.speak(this.lastText); },
+      stop() {
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        document.getElementById('aiVoiceBar').classList.remove('show');
+      }
+    };
+    AIVoice.init();
+
+    function unlockVoiceNow() {
+      AIVoice.unlocked = true;
+      AIVoice.enabled = true;
+      updateVoiceBtn();
+      document.getElementById('voiceUnlockBanner').classList.add('hidden');
+      AIVoice.speak('স্বাগতম ' + db.settings.name + ' প্রো-তে। এখন থেকে প্রতিটি ধাপে আমি বাংলায় আপনাকে গাইড করব।');
+    }
+
+    function toggleVoice() {
+      AIVoice.enabled = !AIVoice.enabled;
+      AIVoice.unlocked = true;
+      document.getElementById('voiceUnlockBanner').classList.add('hidden');
+      updateVoiceBtn();
+      if (AIVoice.enabled) {
+        AIVoice.speak('বাংলা এআই ভয়েস চালু করা হয়েছে।');
+      } else {
+        AIVoice.stop();
+        showToast('🔇 AI ভয়েস বন্ধ করা হয়েছে');
+      }
+    }
+
+    function updateVoiceBtn() {
+      const btn = document.getElementById('voiceToggleBtn');
+      if (AIVoice.enabled) {
+        btn.textContent = '🔊 ভয়েস ON';
+        btn.classList.add('voice-on');
+        btn.classList.remove('voice-off');
+      } else {
+        btn.textContent = '🔇 ভয়েস OFF';
+        btn.classList.remove('voice-on');
+        btn.classList.add('voice-off');
+      }
+    }
+
+    function testVoice() {
+      AIVoice.enabled = true;
+      AIVoice.unlocked = true;
+      document.getElementById('voiceUnlockBanner').classList.add('hidden');
+      updateVoiceBtn();
+      AIVoice.speak('হ্যালো! আমি আপনার হোম ওয়াইফাই প্রো এআই অ্যাসিস্ট্যান্ট। সবকিছু ঠিকমতো কাজ করছে।');
+    }
+
+    /* =========================================================================
+       3. DATABASE & STATE (localStorage)
+    ========================================================================= */
+    const STORAGE_KEY = 'homeWifiProAppV5';
+    const DEFAULT_PACKAGES = [
+      { id: 'p1', name: 'Starter', price: 30, days: 1, speed: '5 MB/s' },
+      { id: 'p2', name: 'Standard', price: 120, days: 7, speed: '10 MB/s' },
+      { id: 'p3', name: 'Premium', price: 350, days: 30, speed: '20 MB/s' },
+      { id: 'p4', name: 'Unlimited', price: 500, days: 30, speed: 'No Limit' }
+    ];
+
+    function getDefaultDB() {
+      return {
+        packages: JSON.parse(JSON.stringify(DEFAULT_PACKAGES)),
+        requests: [],
+        users: [],
+        settings: {
+          name: 'Home 🏡 WiFi',
+          router: 'Tenda F3',
+          bkash: '01975-912864',
+          nagad: '01611-968712',
+          whatsapp: '01975912864',
+          waEnabled: true,
+          aiAutoConnect: true,
+          pin: '9832',
+          theme: 'dark',
+          bgPhoto: '',
+          bgBlur: 4,
+          bgDark: 55
+        }
+      };
+    }
+
+    let db = getDefaultDB();
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved) {
+        db = {
+          ...getDefaultDB(),
+          ...saved,
+          settings: { ...getDefaultDB().settings, ...(saved.settings || {}) }
+        };
+      }
+    } catch (e) {}
+
+    let adminUnlocked = false;
+    let pinBuffer = '';
+    let requestFilter = 'pending';
+
+    function saveDB() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {
+        showToast('⚠️ স্টোরেজ পূর্ণ! ছোট ছবি ব্যবহার করুন।');
+      }
+    }
+
+    /* =========================================================================
+       4. HELPERS
+    ========================================================================= */
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const taka = n => '৳' + Number(n || 0).toLocaleString('bn-BD');
+    const bnNum = n => Number(n || 0).toLocaleString('bn-BD');
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove('show'), 3000);
+    }
+
+    function formatDate(ts) {
+      if (!ts) return '—';
+      try {
+        return new Date(ts).toLocaleDateString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric' });
+      } catch (e) {
+        return new Date(ts).toISOString().slice(0, 10);
+      }
+    }
+
+    function daysLeft(expiryTs) {
+      return Math.ceil((expiryTs - Date.now()) / 86400000);
+    }
+
+    function makeVoucher() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = 'HWF-';
+      for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      return code;
+    }
+
+    function cleanWaPhone(raw) {
+      let digits = String(raw || '').replace(/\D/g, '');
+      if (digits.startsWith('01')) digits = '88' + digits;
+      return digits;
+    }
+
+    function buildWhatsAppUrl(order) {
+      const phone = cleanWaPhone(db.settings.whatsapp || db.settings.bkash);
+      const lines = [
+        '🌐 *' + db.settings.name + ' PRO — নতুন অর্ডার*',
+        '━━━━━━━━━━━━━━━',
+        '👤 নাম: ' + order.name,
+        '📱 মোবাইল: ' + order.phone,
+        '📦 প্যাকেজ: ' + order.pkg + ' (' + order.speed + ')',
+        '⌛ মেয়াদ: ' + order.days + ' দিন',
+        '💰 পরিমাণ: ৳' + order.amount,
+        '💳 মাধ্যম: ' + order.method,
+        '🧾 TrxID: ' + order.trx,
+        order.voucher ? ('🎟️ ভাউচার: ' + order.voucher) : '',
+        '📌 অবস্থা: ' + order.status,
+        '━━━━━━━━━━━━━━━',
+        'অনুগ্রহ করে আমার WiFi সংযোগটি নিশ্চিত করুন।'
+      ].filter(Boolean).join('\n');
+      return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(lines);
+    }
+
+    function openDirectWhatsApp() {
+      const phone = cleanWaPhone(db.settings.whatsapp || db.settings.bkash);
+      const text = encodeURIComponent('হ্যালো ' + db.settings.name + ', আমি একটি WiFi প্যাকেজ নিতে চাই।');
+      window.open('https://wa.me/' + phone + '?text=' + text, '_blank');
+      AIVoice.speak('হোয়াটসঅ্যাপ সাপোর্ট ওপেন করা হচ্ছে।');
+    }
+
+    function copyText(text, label) {
+      const done = () => {
+        showToast('✅ ' + label + ' কপি হয়েছে: ' + text);
+        AIVoice.speak(label + ' কপি করা হয়েছে।');
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); cb(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    /* =========================================================================
+       5. THEME & CUSTOM BACKGROUND PHOTO
+    ========================================================================= */
+    const THEMES = [
+      { id: 'dark', label: '🌙 Dark', voice: 'ক্রিস্টাল ডার্ক থিম চালু হয়েছে।' },
+      { id: 'ice', label: '❄️ Ice', voice: 'আইস গ্লাস লাইট থিম চালু হয়েছে।' },
+      { id: 'prism', label: '🌈 Prism', voice: 'প্রিজম অরোরা থিম চালু হয়েছে।' }
+    ];
+
+    function applyTheme(id) {
+      const t = THEMES.find(x => x.id === id) || THEMES[0];
+      document.documentElement.setAttribute('data-theme', t.id);
+      document.getElementById('themeBtn').textContent = t.label;
+      db.settings.theme = t.id;
+    }
+
+    function cycleTheme() {
+      const idx = THEMES.findIndex(x => x.id === db.settings.theme);
+      const next = THEMES[(idx + 1) % THEMES.length];
+      applyTheme(next.id);
+      saveDB();
+      showToast('🎨 থিম: ' + next.label);
+      AIVoice.speak(next.voice);
+    }
+
+    function applyBgPhoto() {
+      const img = document.getElementById('customBgImg');
+      const ov = document.getElementById('customBgOverlay');
+      if (db.settings.bgPhoto) {
+        img.src = db.settings.bgPhoto;
+        img.style.filter = 'blur(' + (db.settings.bgBlur || 0) + 'px)';
+        img.style.opacity = '1';
+        const alpha = (db.settings.bgDark ?? 55) / 100;
+        ov.style.background = 'rgba(4, 8, 22, ' + alpha + ')';
+        ov.style.opacity = '1';
+      } else {
+        img.src = '';
+        img.style.opacity = '0';
+        ov.style.opacity = '0';
+      }
+      document.getElementById('bgBlurRange').value = db.settings.bgBlur ?? 4;
+      document.getElementById('bgDarkRange').value = db.settings.bgDark ?? 55;
+      document.getElementById('blurValLabel').textContent = (db.settings.bgBlur ?? 4) + 'px';
+      document.getElementById('darkValLabel').textContent = (db.settings.bgDark ?? 55) + '%';
+    }
+
+    function openPhotoModal() {
+      document.getElementById('photoModal').classList.remove('hidden');
+      AIVoice.speak('আপনার গ্যালারি থেকে পছন্দের ব্যাকগ্রাউন্ড ছবি বেছে নিন।');
+    }
+
+    function closePhotoModal() {
+      document.getElementById('photoModal').classList.add('hidden');
+    }
+
+    function updateBgSliders() {
+      db.settings.bgBlur = Number(document.getElementById('bgBlurRange').value);
+      db.settings.bgDark = Number(document.getElementById('bgDarkRange').value);
+      applyBgPhoto();
+      saveDB();
+    }
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 1280;
+          const scale = Math.min(1, maxW / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          db.settings.bgPhoto = canvas.toDataURL('image/jpeg', 0.78);
+          saveDB();
+          applyBgPhoto();
+          showToast('📷 ব্যাকগ্রাউন্ড ছবি সেট হয়েছে!');
+          AIVoice.speak('আপনার ব্যাকগ্রাউন্ড ছবি সফলভাবে সেট করা হয়েছে।');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeBgPhoto() {
+      db.settings.bgPhoto = '';
+      saveDB();
+      applyBgPhoto();
+      showToast('🗑️ ব্যাকগ্রাউন্ড ছবি মুছে ফেলা হয়েছে');
+      AIVoice.speak('ব্যাকগ্রাউন্ড ছবি সরিয়ে দেওয়া হয়েছে।');
+    }
+
+    /* =========================================================================
+       6. VIEW & TAB NAVIGATION
+    ========================================================================= */
+    function switchView(view) {
+      document.getElementById('view-customer').classList.toggle('hidden', view !== 'customer');
+      document.getElementById('view-admin').classList.toggle('hidden', view !== 'admin');
+      document.querySelectorAll('[data-view]').forEach(el => {
+        el.classList.toggle('active', el.dataset.view === view);
+      });
+      if (view === 'admin') {
+        updateAdminLockUI();
+        if (adminUnlocked) {
+          renderAdmin();
+          AIVoice.speak('অ্যাডমিন ড্যাশবোর্ডে স্বাগতম।');
+        } else {
+          AIVoice.speak('অ্যাডমিন প্যানেল লক করা আছে। চার সংখ্যার পিন দিন।');
+        }
+      } else {
+        AIVoice.speak('কাস্টমার পোর্টালে ফিরে এসেছেন।');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchAdminTab(tab) {
+      ['requests', 'users', 'packages', 'settings'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('[data-tab]').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+      const labels = {
+        requests: 'পেমেন্ট রিকোয়েস্ট তালিকা।',
+        users: 'গ্রাহক তালিকা ও নিয়ন্ত্রণ।',
+        packages: 'প্যাকেজ ম্যানেজমেন্ট।',
+        settings: 'ব্যবসা ও সিস্টেম সেটিংস।'
+      };
+      AIVoice.speak(labels[tab] || '');
+    }
+
+    /* =========================================================================
+       7. CUSTOMER PORTAL RENDER & PAYMENT + AI AUTO-CONNECT
+    ========================================================================= */
+    function renderCustomer() {
+      document.getElementById('headerBrandName').textContent = db.settings.name;
+      document.getElementById('statRouterName').textContent = db.settings.router;
+      document.getElementById('displayBkash').textContent = db.settings.bkash;
+      document.getElementById('displayNagad').textContent = db.settings.nagad;
+
+      const aiBadge = document.getElementById('heroAiBadge');
+      const submitBtn = document.getElementById('submitPayBtn');
+      if (db.settings.aiAutoConnect) {
+        aiBadge.textContent = '🤖 AI Auto-Connect চালু আছে';
+        aiBadge.classList.remove('manual');
+        submitBtn.textContent = '🤖 পেমেন্ট যাচাই ও কানেক্ট করুন';
+      } else {
+        aiBadge.textContent = '⏳ ম্যানুয়াল অ্যাডমিন অনুমোদন চালু';
+        aiBadge.classList.add('manual');
+        submitBtn.textContent = '💳 পেমেন্ট রিকোয়েস্ট পাঠান';
+      }
+
+      const grid = document.getElementById('customerPackagesGrid');
+      grid.innerHTML = db.packages.map((p, i) => {
+        const isPop = i === 2 || (db.packages.length < 3 && i === 0);
+        return `
+          <article class="glass-3d glass-3d-interactive pkg-card ${isPop ? 'popular' : ''}" onclick="selectPackage('${p.id}')">
+            <div>
+              <span class="pkg-tag ${isPop ? 'pop-tag' : ''}">${isPop ? '★ POPULAR' : 'WIFI PACKAGE'}</span>
+              <h3 class="pkg-name">${esc(p.name)}</h3>
+              <div class="pkg-price">${taka(p.price)}</div>
+              <div class="pkg-meta">
+                ⌛ মেয়াদ: <b>${bnNum(p.days)} দিন</b><br>
+                ⚡ স্পিড: <b>${esc(p.speed)}</b><br>
+                ${db.settings.aiAutoConnect ? '🤖 AI অটো কানেক্ট' : '✓ অ্যাডমিন অনুমোদন'}
+              </div>
+            </div>
+            <button type="button" class="btn-3d ${isPop ? 'btn-primary' : 'btn-sky'} w-full">প্যাকেজ কিনুন</button>
+          </article>
+        `;
+      }).join('');
+
+      const sel = document.getElementById('paymentPkgSelect');
+      const prev = sel.value;
+      sel.innerHTML = db.packages.map(p => `<option value="${p.id}">${esc(p.name)} — ${taka(p.price)} (${bnNum(p.days)} দিন · ${esc(p.speed)})</option>`).join('');
+      if (prev && db.packages.some(p => p.id === prev)) sel.value = prev;
+      else if (db.packages[2]) sel.value = db.packages[2].id;
+      updateOrbFromSelect();
+    }
+
+    function updateOrbFromSelect() {
+      const id = document.getElementById('paymentPkgSelect').value;
+      const p = db.packages.find(x => x.id === id) || db.packages[0];
+      if (!p) return;
+      document.getElementById('orbSpeed').textContent = p.speed;
+      document.getElementById('orbPkgMeta').textContent = p.name + ' · ' + taka(p.price);
+      const orb = document.getElementById('crystalOrb');
+      orb.classList.add('pop');
+      setTimeout(() => orb.classList.remove('pop'), 220);
+    }
+
+    function selectPackage(id) {
+      document.getElementById('paymentPkgSelect').value = id;
+      updateOrbFromSelect();
+      const p = db.packages.find(x => x.id === id);
+      if (p) {
+        showToast('📦 ' + p.name + ' প্যাকেজ সিলেক্ট হয়েছে');
+        AIVoice.speak(p.name + ' প্যাকেজ সিলেক্ট করা হয়েছে। দাম ' + p.price + ' টাকা, মেয়াদ ' + p.days + ' দিন এবং স্পিড ' + p.speed + '। নিচে পেমেন্ট তথ্য পূরণ করুন।');
+      }
+      document.getElementById('paymentSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function onPackageDropdownChange() {
+      updateOrbFromSelect();
+      const p = db.packages.find(x => x.id === document.getElementById('paymentPkgSelect').value);
+      if (p) AIVoice.speak(p.name + ' প্যাকেজ সিলেক্ট করা হয়েছে, দাম ' + p.price + ' টাকা।');
+    }
+
+    function copyPaymentNumber(type) {
+      const num = type === 'bkash' ? db.settings.bkash : db.settings.nagad;
+      copyText(num, type === 'bkash' ? 'বিকাশ নম্বর' : 'নগদ নম্বর');
+    }
+
+    document.getElementById('paymentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const name = String(fd.get('name') || '').trim();
+      const phone = String(fd.get('phone') || '').trim();
+      const pkgId = String(fd.get('pkgId') || '');
+      const method = String(fd.get('method') || 'bKash');
+      const trx = String(fd.get('trx') || '').trim().toUpperCase();
+
+      if (trx.length < 5) {
+        showToast('⚠️ সঠিক Transaction ID দিন (কমপক্ষে ৫ অক্ষর)');
+        AIVoice.speak('সঠিক ট্রানজেকশন আইডি দিন।');
+        return;
+      }
+
+      if (db.requests.some(r => r.trx.toUpperCase() === trx)) {
+        showToast('⚠️ এই TrxID ইতিমধ্যেই ব্যবহার করা হয়েছে!');
+        AIVoice.speak('এই ট্রানজেকশন আইডি আগেই ব্যবহার করা হয়েছে। নতুন আইডি দিন।');
+        return;
+      }
+
+      const pkg = db.packages.find(p => p.id === pkgId) || db.packages[0];
+      if (!pkg) return;
+
+      const order = {
+        id: 'R' + Date.now(),
+        name,
+        phone,
+        pkg: pkg.name,
+        days: Number(pkg.days),
+        speed: pkg.speed,
+        amount: Number(pkg.price),
+        method,
+        trx,
+        voucher: '',
+        status: 'Pending',
+        createdAt: Date.now()
+      };
+
+      if (db.settings.aiAutoConnect) {
+        runAiAutoConnect(order, e.target);
+      } else {
+        db.requests.unshift(order);
+        saveDB();
+        e.target.reset();
+        renderAdmin();
+        showManualFeedback(order);
+        AIVoice.speak('আপনার পেমেন্ট রিকোয়েস্ট গ্রহণ করা হয়েছে। হোয়াটসঅ্যাপে অর্ডার পাঠাতে নিচের সবুজ বাটনে ট্যাপ করুন।');
+      }
+    });
+
+    function runAiAutoConnect(order, formEl) {
+      const modal = document.getElementById('aiVerifyModal');
+      const steps = [1, 2, 3, 4].map(i => document.getElementById('aiStep' + i));
+      steps.forEach((el, idx) => {
+        el.className = 'ai-step-item';
+        el.textContent = ['⏳ ১. Transaction ID ও ফরম্যাট যাচাই হচ্ছে...', '⏳ ২. প্যাকেজ ও স্পিড প্রোফাইল কনফিগার হচ্ছে...', '⏳ ৩. অটোমেটিক ভাউচার কোড তৈরি হচ্ছে...', '⏳ ৪. আপনার WiFi সংযোগ চালু হচ্ছে...'][idx];
+      });
+      modal.classList.remove('hidden');
+      AIVoice.speak('আপনার পেমেন্ট এআই দিয়ে যাচাই করা হচ্ছে। কয়েক সেকেন্ড অপেক্ষা করুন।');
+
+      const doneLabels = [
+        '✅ ১. Transaction ID যাচাই সম্পন্ন',
+        '✅ ২. ' + order.speed + ' স্পিড প্রোফাইল প্রস্তুত',
+        '✅ ৩. ভাউচার কোড তৈরি সম্পন্ন',
+        '✅ ৪. WiFi সংযোগ চালু হয়েছে!'
+      ];
+
+      steps.forEach((el, idx) => {
+        setTimeout(() => el.classList.add('active'), idx * 550);
+        setTimeout(() => {
+          el.classList.remove('active');
+          el.classList.add('done');
+          el.textContent = doneLabels[idx];
+        }, idx * 550 + 420);
+      });
+
+      setTimeout(() => {
+        order.status = 'Approved';
+        order.voucher = makeVoucher();
+        db.requests.unshift(order);
+        const user = upsertUserFromOrder(order);
+        saveDB();
+        formEl.reset();
+        modal.classList.add('hidden');
+        renderAdmin();
+        showAiConnectedFeedback(order, user);
+        AIVoice.speak('অভিনন্দন ' + order.name + '। আপনার ' + order.pkg + ' প্যাকেজ চালু হয়েছে। আপনার ভাউচার কোড এবং হোয়াটসঅ্যাপ অর্ডার বাটন স্ক্রিনে দেওয়া আছে।');
+      }, 2400);
+    }
+
+    function upsertUserFromOrder(order) {
+      const now = Date.now();
+      const addMs = Number(order.days || 1) * 86400000;
+      let u = db.users.find(x => x.phone === order.phone);
+      if (u) {
+        const base = u.expiry > now ? u.expiry : now;
+        u.name = order.name;
+        u.pkg = order.pkg;
+        u.speed = order.speed;
+        u.voucher = order.voucher || u.voucher;
+        u.expiry = base + addMs;
+        u.status = 'Active';
+      } else {
+        u = {
+          id: 'U' + Date.now(),
+          name: order.name,
+          phone: order.phone,
+          pkg: order.pkg,
+          speed: order.speed,
+          voucher: order.voucher || makeVoucher(),
+          expiry: now + addMs,
+          status: 'Active'
+        };
+        db.users.unshift(u);
+      }
+      return u;
+    }
+
+    function showAiConnectedFeedback(order, user) {
+      const fb = document.getElementById('paymentFormFeedback');
+      const waBtn = db.settings.waEnabled
+        ? `<a href="${buildWhatsAppUrl(order)}" target="_blank" class="btn-3d btn-whatsapp w-full mt-2">💬 WhatsApp-এ অর্ডার পাঠান</a>`
+        : '';
+      fb.innerHTML = `
+        <div class="ai-connected-card stack-sm">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <strong style="font-size:16px;color:var(--mint);">✅ Connected by AI!</strong>
+            <span class="badge badge-ok">${esc(order.pkg)} · ${esc(order.speed)}</span>
+          </div>
+          <div style="font-size:13px;color:var(--text-sub);">
+            গ্রাহক: <b>${esc(order.name)}</b> (${esc(order.phone)})<br>
+            মেয়াদ শেষ: <b>${formatDate(user.expiry)}</b> · TrxID: <b>${esc(order.trx)}</b>
+          </div>
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="voucher-pill">🎟️ ${esc(order.voucher)}</span>
+            <button type="button" class="btn-3d btn-sky btn-sm" onclick="copyText('${esc(order.voucher)}','ভাউচার কোড')">কপি কোড</button>
+          </div>
+          ${waBtn}
+        </div>
+      `;
+      fb.classList.remove('hidden');
+    }
+
+    function showManualFeedback(order) {
+      const fb = document.getElementById('paymentFormFeedback');
+      const waBtn = db.settings.waEnabled
+        ? `<a href="${buildWhatsAppUrl(order)}" target="_blank" class="btn-3d btn-whatsapp w-full mt-2">💬 WhatsApp-এ অর্ডার পাঠান</a>`
+        : '';
+      fb.innerHTML = `
+        <div class="notice ok stack-sm">
+          <div><b>✅ রিকোয়েস্ট জমা হয়েছে!</b> (ID: ${esc(order.id)})<br>অ্যাডমিন যাচাই করে দ্রুত সংযোগ চালু করবেন।</div>
+          ${waBtn}
+        </div>
+      `;
+      fb.classList.remove('hidden');
+    }
+
+    function lookupRequests() {
+      const phone = document.getElementById('lookupPhoneInput').value.trim();
+      const box = document.getElementById('lookupResults');
+      if (!phone) {
+        showToast('⚠️ আপনার মোবাইল নম্বর লিখুন');
+        AIVoice.speak('স্ট্যাটাস দেখতে আপনার মোবাইল নম্বর লিখুন।');
+        return;
+      }
+      const reqs = db.requests.filter(r => r.phone === phone);
+      const user = db.users.find(u => u.phone === phone);
+
+      if (!reqs.length && !user) {
+        box.innerHTML = '<div class="notice warn">এই নম্বরে কোনো রিকোয়েস্ট পাওয়া যায়নি।</div>';
+        AIVoice.speak('এই নম্বরে কোনো রিকোয়েস্ট পাওয়া যায়নি।');
+        return;
+      }
+
+      let html = '';
+      if (user) {
+        const left = daysLeft(user.expiry);
+        const active = user.status === 'Active' && left > 0;
+        html += `
+          <div class="ai-connected-card">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <b>👤 ${esc(user.name)} — ${esc(user.pkg)} (${esc(user.speed)})</b>
+              <span class="badge ${active ? 'badge-ok' : 'badge-bad'}">${active ? 'Active · ' + bnNum(left) + ' দিন বাকি' : (user.status === 'Blocked' ? 'Blocked' : 'মেয়াদ শেষ')}</span>
+            </div>
+            <div style="font-size:12.5px;color:var(--text-sub);margin-top:6px;">
+              মেয়াদ শেষ: <b>${formatDate(user.expiry)}</b> ${user.voucher ? '· ভাউচার: <b>' + esc(user.voucher) + '</b>' : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      html += reqs.map(r => {
+        const bClass = r.status === 'Approved' ? 'badge-ok' : (r.status === 'Rejected' ? 'badge-bad' : 'badge-warn');
+        const waLink = db.settings.waEnabled
+          ? `<a href="${buildWhatsAppUrl(r)}" target="_blank" class="btn-3d btn-whatsapp btn-sm mt-2">💬 WhatsApp-এ পাঠান</a>`
+          : '';
+        return `
+          <div class="list-item">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <b>${esc(r.pkg)} — ${taka(r.amount)}</b>
+              <span class="badge ${bClass}">${esc(r.status)}</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-sub);margin-top:4px;">
+              ${esc(r.method)} · TrxID: <b>${esc(r.trx)}</b> · ${formatDate(r.createdAt)}
+            </div>
+            ${waLink}
+          </div>
+        `;
+      }).join('');
+
+      box.innerHTML = html;
+      AIVoice.speak('এই নম্বরে ' + reqs.length + 'টি রিকোয়েস্ট পাওয়া গেছে।');
+    }
+
+    /* =========================================================================
+       8. ADMIN PIN PAD & DASHBOARD
+    ========================================================================= */
+    function updateAdminLockUI() {
+      document.getElementById('adminLockScreen').classList.toggle('hidden', adminUnlocked);
+      document.getElementById('adminDashboardContent').classList.toggle('hidden', !adminUnlocked);
+      renderPinDots();
+    }
+
+    function renderPinDots() {
+      const dots = document.querySelectorAll('#pinDots .pin-dot');
+      dots.forEach((d, i) => d.classList.toggle('filled', i < pinBuffer.length));
+    }
+
+    function pinPress(digit) {
+      if (adminUnlocked || pinBuffer.length >= 4) return;
+      pinBuffer += digit;
+      renderPinDots();
+      if (pinBuffer.length === 4) {
+        if (pinBuffer === String(db.settings.pin || '9832')) {
+          adminUnlocked = true;
+          pinBuffer = '';
+          updateAdminLockUI();
+          renderAdmin();
+          showToast('🔓 Admin ড্যাশবোর্ড আনলক হয়েছে');
+          AIVoice.speak('পিন সঠিক হয়েছে। অ্যাডমিন ড্যাশবোর্ডে স্বাগতম।');
+        } else {
+          pinBuffer = '';
+          setTimeout(renderPinDots, 160);
+          showToast('❌ ভুল পিন! আবার চেষ্টা করুন');
+          AIVoice.speak('ভুল পিন দেওয়া হয়েছে। আবার চেষ্টা করুন।');
+        }
+      }
+    }
+
+    function pinBackspace() { pinBuffer = pinBuffer.slice(0, -1); renderPinDots(); }
+    function pinClear() { pinBuffer = ''; renderPinDots(); }
+
+    function lockAdmin() {
+      adminUnlocked = false;
+      pinBuffer = '';
+      updateAdminLockUI();
+      showToast('🔒 Admin প্যানেল লক করা হয়েছে');
+      AIVoice.speak('অ্যাডমিন প্যানেল লক করা হয়েছে।');
+    }
+
+    window.addEventListener('keydown', (e) => {
+      const adminVisible = !document.getElementById('view-admin').classList.contains('hidden');
+      if (!adminVisible || adminUnlocked) return;
+      if (/^[0-9]$/.test(e.key)) pinPress(e.key);
+      else if (e.key === 'Backspace') pinBackspace();
+      else if (e.key === 'Escape') pinClear();
+    });
+
+    function setRequestFilter(mode) {
+      requestFilter = mode;
+      document.getElementById('filterPendingBtn').className = mode === 'pending' ? 'btn-3d btn-sky btn-sm' : 'btn-3d btn-sm';
+      document.getElementById('filterAllBtn').className = mode === 'all' ? 'btn-3d btn-sky btn-sm' : 'btn-3d btn-sm';
+      renderRequests();
+    }
+
+    function renderAdmin() {
+      const rev = db.requests.filter(r => r.status === 'Approved').reduce((s, r) => s + Number(r.amount || 0), 0);
+      const activeCnt = db.users.filter(u => u.status === 'Active' && daysLeft(u.expiry) > 0).length;
+      const pendingCnt = db.requests.filter(r => r.status === 'Pending').length;
+
+      document.getElementById('adminStatRevenue').textContent = taka(rev);
+      document.getElementById('adminStatUsers').textContent = bnNum(db.users.length);
+      document.getElementById('adminStatActive').textContent = bnNum(activeCnt);
+      document.getElementById('adminStatPending').textContent = bnNum(pendingCnt);
+
+      renderRequests();
+      renderUsers();
+      renderAdminPackages();
+      fillSettingsForm();
+    }
+
+    function renderRequests() {
+      const list = requestFilter === 'pending'
+        ? db.requests.filter(r => r.status === 'Pending')
+        : db.requests;
+      const box = document.getElementById('adminRequestList');
+      if (!list.length) {
+        box.innerHTML = '<div class="notice text-center">কোনো রিকোয়েস্ট নেই।</div>';
+        return;
+      }
+      box.innerHTML = list.map(r => {
+        const bClass = r.status === 'Approved' ? 'badge-ok' : (r.status === 'Rejected' ? 'badge-bad' : 'badge-warn');
+        const actions = r.status === 'Pending'
+          ? `<div class="flex gap-2 mt-2"><button type="button" class="btn-3d btn-good btn-sm flex-1" onclick="approveReq('${r.id}')">✅ Approve</button><button type="button" class="btn-3d btn-bad btn-sm flex-1" onclick="rejectReq('${r.id}')">✕ Reject</button></div>`
+          : '';
+        return `
+          <div class="list-item">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <b>${esc(r.name)} (${esc(r.phone)})</b>
+              <span class="badge ${bClass}">${esc(r.status)} · ${taka(r.amount)}</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-sub);margin-top:4px;">
+              ${esc(r.pkg)} (${esc(r.speed)} · ${bnNum(r.days)} দিন) · ${esc(r.method)} · TrxID: <b>${esc(r.trx)}</b>
+              ${r.voucher ? '<br>ভাউচার: <b>' + esc(r.voucher) + '</b>' : ''}
+            </div>
+            ${actions}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function approveReq(id) {
+      const r = db.requests.find(x => x.id === id);
+      if (!r || r.status !== 'Pending') return;
+      r.status = 'Approved';
+      r.voucher = r.voucher || makeVoucher();
+      upsertUserFromOrder(r);
+      saveDB();
+      renderAdmin();
+      showToast('✅ ' + r.name + '-এর রিকোয়েস্ট অনুমোদিত হয়েছে');
+      AIVoice.speak(r.name + '-এর পেমেন্ট অনুমোদন করা হয়েছে।');
+    }
+
+    function rejectReq(id) {
+      const r = db.requests.find(x => x.id === id);
+      if (!r) return;
+      r.status = 'Rejected';
+      saveDB();
+      renderAdmin();
+      showToast('❌ রিকোয়েস্ট বাতিল করা হয়েছে');
+      AIVoice.speak('রিকোয়েস্টটি বাতিল করা হয়েছে।');
+    }
+
+    function renderUsers() {
+      const q = (document.getElementById('userSearchInput').value || '').trim().toLowerCase();
+      const list = db.users.filter(u => !q || u.name.toLowerCase().includes(q) || u.phone.toLowerCase().includes(q));
+      const box = document.getElementById('adminUserList');
+      if (!list.length) {
+        box.innerHTML = '<div class="notice text-center">কোনো গ্রাহক পাওয়া যায়নি।</div>';
+        return;
+      }
+      box.innerHTML = list.map(u => {
+        const left = daysLeft(u.expiry);
+        const isActive = u.status === 'Active' && left > 0;
+        return `
+          <div class="list-item">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <b>${esc(u.name)} (${esc(u.phone)})</b>
+              <span class="badge ${isActive ? 'badge-ok' : 'badge-bad'}">${isActive ? 'Active · ' + bnNum(left) + ' দিন' : (u.status === 'Blocked' ? 'Blocked' : 'মেয়াদ শেষ')}</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-sub);margin-top:4px;">
+              প্যাকেজ: <b>${esc(u.pkg)}</b> (${esc(u.speed)}) · মেয়াদ শেষ: <b>${formatDate(u.expiry)}</b>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-2">
+              <button type="button" class="btn-3d btn-sky btn-sm" onclick="renewUser('${u.id}', 7)">+৭ দিন</button>
+              <button type="button" class="btn-3d btn-sky btn-sm" onclick="renewUser('${u.id}', 30)">+৩০ দিন</button>
+              <button type="button" class="btn-3d ${u.status === 'Active' ? 'btn-bad' : 'btn-good'} btn-sm" onclick="toggleUserBlock('${u.id}')">${u.status === 'Active' ? 'Block' : 'Unblock'}</button>
+              <button type="button" class="btn-3d btn-sm" onclick="deleteUser('${u.id}')">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renewUser(id, days) {
+      const u = db.users.find(x => x.id === id);
+      if (!u) return;
+      const base = u.expiry > Date.now() ? u.expiry : Date.now();
+      u.expiry = base + days * 86400000;
+      u.status = 'Active';
+      saveDB();
+      renderAdmin();
+      showToast('⏳ ' + u.name + '-এর মেয়াদ +' + bnNum(days) + ' দিন বাড়ানো হয়েছে');
+      AIVoice.speak(u.name + '-এর মেয়াদ ' + days + ' দিন বাড়ানো হয়েছে।');
+    }
+
+    function toggleUserBlock(id) {
+      const u = db.users.find(x => x.id === id);
+      if (!u) return;
+      u.status = u.status === 'Active' ? 'Blocked' : 'Active';
+      saveDB();
+      renderAdmin();
+      showToast(u.status === 'Blocked' ? '🚫 গ্রাহক ব্লক করা হয়েছে' : '✅ গ্রাহক আনব্লক করা হয়েছে');
+      AIVoice.speak(u.status === 'Blocked' ? 'গ্রাহককে ব্লক করা হয়েছে।' : 'গ্রাহককে আনব্লক করা হয়েছে।');
+    }
+
+    function deleteUser(id) {
+      db.users = db.users.filter(x => x.id !== id);
+      saveDB();
+      renderAdmin();
+      showToast('🗑️ গ্রাহক মুছে ফেলা হয়েছে');
+    }
+
+    document.getElementById('addPackageForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const pkg = {
+        id: 'p' + Date.now(),
+        name: String(fd.get('name')).trim(),
+        price: Number(fd.get('price')),
+        days: Number(fd.get('days')),
+        speed: String(fd.get('speed'))
+      };
+      db.packages.push(pkg);
+      saveDB();
+      e.target.reset();
+      renderCustomer();
+      renderAdminPackages();
+      showToast('✅ নতুন প্যাকেজ যোগ হয়েছে');
+      AIVoice.speak(pkg.name + ' প্যাকেজটি সফলভাবে যোগ করা হয়েছে।');
+    });
+
+    function renderAdminPackages() {
+      document.getElementById('adminPackageList').innerHTML = db.packages.map(p => `
+        <div class="list-item flex items-center justify-between gap-2">
+          <div>
+            <b>${esc(p.name)}</b> — <span style="color:var(--amber);font-weight:800;">${taka(p.price)}</span>
+            <div style="font-size:12px;color:var(--text-sub);">${bnNum(p.days)} দিন · ${esc(p.speed)}</div>
+          </div>
+          <button type="button" class="btn-3d btn-bad btn-sm" onclick="deletePackage('${p.id}')">মুছুন</button>
+        </div>
+      `).join('');
+    }
+
+    function deletePackage(id) {
+      if (db.packages.length <= 1) {
+        showToast('⚠️ কমপক্ষে ১টি প্যাকেজ থাকতে হবে');
+        return;
+      }
+      db.packages = db.packages.filter(p => p.id !== id);
+      saveDB();
+      renderCustomer();
+      renderAdminPackages();
+      showToast('🗑️ প্যাকেজ মুছে ফেলা হয়েছে');
+    }
+
+    function fillSettingsForm() {
+      document.getElementById('setAiAuto').checked = !!db.settings.aiAutoConnect;
+      document.getElementById('setWaEnabled').checked = !!db.settings.waEnabled;
+      document.getElementById('setShopName').value = db.settings.name;
+      document.getElementById('setRouterName').value = db.settings.router;
+      document.getElementById('setBkash').value = db.settings.bkash;
+      document.getElementById('setNagad').value = db.settings.nagad;
+      document.getElementById('setWhatsapp').value = db.settings.whatsapp;
+      document.getElementById('setNewPin').value = '';
+    }
+
+    function saveSettings() {
+      db.settings.aiAutoConnect = document.getElementById('setAiAuto').checked;
+      db.settings.waEnabled = document.getElementById('setWaEnabled').checked;
+      db.settings.name = document.getElementById('setShopName').value.trim() || 'Home 🏡 WiFi';
+      db.settings.router = document.getElementById('setRouterName').value.trim() || 'Tenda F3';
+      db.settings.bkash = document.getElementById('setBkash').value.trim() || '01975-912864';
+      db.settings.nagad = document.getElementById('setNagad').value.trim() || '01611-968712';
+      db.settings.whatsapp = document.getElementById('setWhatsapp').value.trim() || '01975912864';
+      const newPin = document.getElementById('setNewPin').value.trim();
+      if (/^[0-9]{4}$/.test(newPin)) db.settings.pin = newPin;
+      saveDB();
+      renderCustomer();
+      showToast('✅ সব সেটিংস সংরক্ষণ করা হয়েছে');
+      AIVoice.speak('আপনার সব সেটিংস সফলভাবে সংরক্ষণ করা হয়েছে।');
+    }
+
+    function resetDemoData() {
+      if (!confirm('সব ডেমো ডেটা রিসেট করতে চান?')) return;
+      db = getDefaultDB();
+      saveDB();
+      applyTheme(db.settings.theme);
+      applyBgPhoto();
+      renderCustomer();
+      renderAdmin();
+      showToast('🔄 ডেমো ডেটা রিসেট হয়েছে');
+      AIVoice.speak('ডেমো ডেটা রিসেট করা হয়েছে।');
+    }
+
+    /* =========================================================================
+       9. AI HELP CHAT DRAWER
+    ========================================================================= */
+    function openAiChat() {
+      const box = document.getElementById('chatMessages');
+      if (!box.innerHTML.trim()) {
+        addChatMsg('bot', 'হ্যালো! আমি ' + db.settings.name + ' AI হেল্প। প্যাকেজ, পেমেন্ট নম্বর বা স্ট্যাটাস জানতে নিচের বাটনে ট্যাপ করুন।');
+      }
+      document.getElementById('aiChatModal').classList.remove('hidden');
+      AIVoice.speak('হ্যালো, আমি আপনার এআই হেল্প অ্যাসিস্ট্যান্ট। কীভাবে সাহায্য করতে পারি?');
+    }
+
+    function closeAiChat() {
+      document.getElementById('aiChatModal').classList.add('hidden');
+    }
+
+    function addChatMsg(who, text) {
+      const box = document.getElementById('chatMessages');
+      const div = document.createElement('div');
+      div.className = 'chat-bubble ' + (who === 'user' ? 'chat-user' : 'chat-bot');
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function askAiQuick(topic) {
+      addChatMsg('user', topic);
+      let reply = '';
+      if (topic.includes('প্যাকেজ')) {
+        reply = 'আমাদের প্যাকেজগুলো: ' + db.packages.map(p => p.name + ' (' + p.price + ' টাকা, ' + p.days + ' দিন, ' + p.speed + ')').join(' | ');
+      } else if (topic.includes('নম্বর') || topic.includes('পেমেন্ট')) {
+        reply = 'bKash নম্বর: ' + db.settings.bkash + ' এবং Nagad নম্বর: ' + db.settings.nagad + '। টাকা পাঠিয়ে TrxID সাবমিট করুন।';
+      } else if (topic.includes('স্ট্যাটাস')) {
+        reply = 'পেইজের নিচে "আমার রিকোয়েস্ট ও মেয়াদ দেখুন" বক্সে আপনার মোবাইল নম্বর দিয়ে অবস্থা দেখতে পারবেন।';
+      } else {
+        reply = 'সরাসরি সাহায্যের জন্য WhatsApp বাটনে ট্যাপ করুন অথবা প্যাকেজ বেছে নিয়ে পেমেন্ট ফর্ম পূরণ করুন।';
+      }
+      addChatMsg('bot', reply);
+      AIVoice.speak(reply);
+    }
+
+    document.getElementById('aiChatForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const inp = document.getElementById('aiChatInput');
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = '';
+      askAiQuick(q);
+    });
+
+    /* =========================================================================
+       10. INITIALIZE
+    ========================================================================= */
+    applyTheme(db.settings.theme);
+    applyBgPhoto();
+    renderCustomer();
+    updateVoiceBtn();
+  </script>
+</body>
+</html>
